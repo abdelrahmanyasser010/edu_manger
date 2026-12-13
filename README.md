@@ -2,6 +2,10 @@
 
 EduBridge واجهة تجريبية عربية لنظام إدارة المدارس، مبنية باستخدام Next.js وReact وTypeScript.
 
+## وثائق المنتج
+
+[وثيقة متطلبات المنتج التفصيلية (PRD)](./docs/12-edubridge-product-requirements.md) هي المرجع الحالي لنطاق EduBridge ومتطلباته. تجد فهرس بقية الوثائق في [docs/README.md](./docs/README.md).
+
 ## التشغيل محليًا
 
 ```bash
