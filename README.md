@@ -1,0 +1,19 @@
+# edu_manger
+
+EduBridge واجهة تجريبية عربية لنظام إدارة المدارس، مبنية باستخدام Next.js وReact وTypeScript.
+
+## التشغيل محليًا
+
+```bash
+npm install
+npm run dev
+```
+
+افتح `http://localhost:3000` في المتصفح.
+
+## أوامر المشروع
+
+- `npm run dev` — تشغيل بيئة التطوير.
+- `npm run build` — إنشاء نسخة إنتاجية.
+- `npm run start` — تشغيل النسخة الإنتاجية.
+- `npm run typecheck` — فحص أنواع TypeScript.

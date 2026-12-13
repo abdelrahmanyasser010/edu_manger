@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EduBridge — وثيقة متطلبات ومواصفات المنتج (PRD)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700;800&display=swap"
+  />
+  <style>
+    :root {
+      --primary: #1546d6;
+      --ink: #0b1220;
+      --accent: #059669;
+      --text-mid: #334155;
+      --text-light: #64748b;
+      --bg: #f2f4f8;
+      --surface: #ffffff;
+      --border: #dfe5ef;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Readex Pro", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 14px;
+      padding: 28px 18px;
+    }
+    .doc {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 18px 46px rgba(11, 18, 32, 0.08);
+    }
+    .cover {
+      background: linear-gradient(135deg, #0b1220 0%, #142240 60%, #1546d6 100%);
+      color: #ffffff;
+      padding: 42px 38px 34px;
+    }
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: #ffffff;
+      padding: 4px;
+      object-fit: contain;
+    }
+    .pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .cover h1 {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .cover p {
+      color: #cbd5e1;
+      max-width: 780px;
+      font-size: 14.5px;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 26px;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat-box strong { display: block; font-size: 18px; color: #ffffff; }
+    .stat-box span { font-size: 11.5px; color: #cbd5e1; }
+    .content { padding: 34px 38px; display: grid; gap: 30px; }
+    .meta-table, table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.8px;
+    }
+    th, td {
+      text-align: right;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+    .sec-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .sec-head h2 { font-size: 19px; font-weight: 800; color: var(--ink); }
+    .callout {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(21, 70, 214, 0.06);
+      border-right: 4px solid var(--primary);
+      color: var(--ink);
+      margin: 12px 0;
+      font-size: 13.4px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #fcfdff;
+    }
+    .box h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; color: var(--primary); }
+    .box ul { padding-right: 18px; color: var(--text-mid); font-size: 12.8px; }
+    .box li { margin-bottom: 4px; }
+    .print-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      display: flex;
+      gap: 8px;
+    }
+    .print-btn {
+      background: var(--ink);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(11, 18, 32, 0.25);
+    }
+    @media (max-width: 760px) {
+      .stats-row, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .cover, .content { padding: 22px 18px; }
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .doc { border: none; box-shadow: none; border-radius: 0; }
+      .print-bar { display: none; }
+      .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="doc">
+    <header class="cover">
+      <div class="cover-top">
+        <div class="brand">
+          <img src="../public/edubridge-logo.png" alt="EduBridge" />
+          <div>
+            <strong style="font-size:18px;">EduBridge</strong>
+            <div style="font-size:12px;color:#cbd5e1;">منظومة إدارة المدارس والمجموعات التعليمية</div>
+          </div>
+        </div>
+        <span class="pill">Product Requirements Document (PRD) · الإصدار 1.0</span>
+      </div>
+      <h1>وثيقة متطلبات ومواصفات المنتج لمنظومة «EduBridge» السحابية</h1>
+      <p>
+        مرجع تنفيذي وفني شامل يوضح نطاق نظام EduBridge للمدارس الخاصة والدولية والحضانات والمجموعات متعددة الفروع،
+        ويستعرض الوحدات التشغيلية الـ 14، البوابات الـ 4 المترابطة، مصفوفة الصلاحيات، القواعد المحاسبية والأكاديمية،
+        البنية التقنية، ومعايير القبول والتشغيل.
+      </p>
+      <div class="stats-row">
+        <div class="stat-box"><strong>14 وحدة</strong><span>تغطية شاملة للأكاديمي والمالية والمخازن والصيانة</span></div>
+        <div class="stat-box"><strong>4 بوابات</strong><span>الإدارة، المعلم، ولي الأمر، ومدير المنصة</span></div>
+        <div class="stat-box"><strong>7 أدوار</strong><span>صلاحيات محكمة وعزل Multi-Tenant</span></div>
+        <div class="stat-box"><strong>تخصيص كامل</strong><span>العملة، الألوان، الخطوط، ومقاس الخط لكل مدرسة</span></div>
+      </div>
+    </header>
+
+    <main class="content">
+      <table class="meta-table">
+        <tbody>
+          <tr>
+            <th>اسم المنتج</th><td>منظومة EduBridge لإدارة المدارس (EduBridge School ERP SaaS)</td>
+            <th>رقم الإصدار</th><td>الإصدار 1.0 — نسخة معتمدة للعرض على المدارس والمستثمرين</td>
+          </tr>
+          <tr>
+            <th>تاريخ الإصدار</th><td>ديسمبر 2026</td>
+            <th>اللغة والواجهة</th><td>عربي بالكامل (RTL) مع دعم الإنجليزية — متجاوب مع الكمبيوتر والموبايل</td>
+          </tr>
+          <tr>
+            <th>الفئة المستهدفة</th><td>المدارس الخاصة، المدارس الدولية (IG / IB / American)، الحضانات، والمجموعات</td>
+            <th>العملات المدعومة</th><td>مصر (EGP)، السعودية (SAR)، الإمارات (AED)، الأردن (JOD)، والدولار (USD)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <section>
+        <div class="sec-head"><span class="sec-num">01</span><h2>الملخص التنفيذي والقيمة التجارية</h2></div>
+        <p style="color:var(--text-mid);">
+          <strong>EduBridge</strong> منصة سحابية متكاملة متعددة المنشآت (Multi-Tenant SaaS) تمكّن المدارس والمجموعات التعليمية من تشغيل كامل عملياتها الأكاديمية والإدارية والمالية على قاعدة بيانات واحدة. يعالج النظام الفجوة بين شؤون الطلبة، الحضور، الدرجات، الأقساط والشيكات، الأستاذ العام، الرواتب، والمخازن وتكاليف الصيانة، بحيث ينعكس كل إجراء لحظيًا في جميع السجلات دون إعادة إدخال.
+        </p>
+        <div class="callout">
+          <strong>القيمة الأساسية للمؤسسة:</strong> تقليص الأعمال الورقية، إحكام التحصيل والأقساط وربحية كل فرع، وتقديم تجربة رقمية موحدة للمعلم وولي الأمر تحت هوية المدرسة الخاصة.
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-num">02</span><h2>نطاق المنتج والبوابات والوحدات المغطاة</h2></div>
+        <table>
+          <thead><tr><th>المحور</th><th>الوحدات والقدرات المتوفرة داخل المنظومة</th></tr></thead>
+          <tbody>
+            <tr><td><strong>البوابات المتصلة (4)</strong></td><td>لوحة الإدارة والمالية (School ERP)، بوابة المعلم، بوابة ولي الأمر والطالب، ولوحة إدارة المنصة (Super Admin).</td></tr>
+            <tr><td><strong>الطلاب والقبول</strong></td><td>مسار القبول وتحويل الطلب لطالب وفاتورة تلقائيًا، سجل الطالب الموحد، ربط الأخوة، قيود الاستلام القانونية، السلوك، والعيادة.</td></tr>
+            <tr><td><strong>الأكاديمي والحضور</strong></td><td>الحضور الثلاثي (طلاب، موظفين، حافلات)، الأعذار الطبية، أذونات البوابة، الجداول والبدلاء، الكنترول والشهادات، والواجبات.</td></tr>
+            <tr><td><strong>المالية والمحاسبة</strong></td><td>الرسوم والأقساط وخصم الأخوة، حافظة الشيكات، الفوترة الإلكترونية، الأستاذ العام والقيود المزدوجة، المصروفات، وربحية الفروع.</td></tr>
+            <tr><td><strong>الكوادر والمخزن والصيانة</strong></td><td>ملفات الموظفين، مسير الرواتب وأجر الحصص الإضافية، مخزن الكتب والزي وقطع الغيار، وأوامر وتكاليف الصيانة.</td></tr>
+            <tr><td><strong>النقل، الذكاء، والهوية</strong></td><td>الحافلات وتكاليفها، التعاميم وواتساب، الإنذار المبكر، المساعد الذكي بطابور الموافقات، وإعدادات العملة والألوان والخطوط.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-num">03</span><h2>أصحاب المصلحة ومصفوفة الصلاحيات (RBAC)</h2></div>
+        <table>
+          <thead>
+            <tr>
+              <th>الوحدة / العملية</th>
+              <th>مدير المنصة</th>
+              <th>مدير المدرسة</th>
+              <th>المحاسب</th>
+              <th>شؤون الطلبة</th>
+              <th>الموارد والمخزن</th>
+              <th>المعلم</th>
+              <th>ولي الأمر</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>إدارة المدارس المشتركة والباقات</td><td>كامل</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>لوحة القيادة وربحية الفروع</td><td>ملخص</td><td>كامل</td><td>مالي</td><td>قبول وحضور</td><td>رواتب وتكلفة</td><td>—</td><td>—</td></tr>
+            <tr><td>القبول، الطلاب، وأذونات البوابة</td><td>—</td><td>كامل</td><td>عرض</td><td>كامل</td><td>—</td><td>شعبه فقط</td><td>أبناؤه فقط</td></tr>
+            <tr><td>الكنترول واعتماد الدرجات</td><td>—</td><td>اعتماد وقفل</td><td>—</td><td>—</td><td>—</td><td>إدخال ورفع</td><td>المنشور فقط</td></tr>
+            <tr><td>الرسوم، الشيكات، والمحاسبة</td><td>—</td><td>اعتماد</td><td>كامل</td><td>رسوم تسجيل</td><td>—</td><td>—</td><td>عرض وسداد</td></tr>
+            <tr><td>الرواتب، المخازن، والصيانة</td><td>—</td><td>اعتماد</td><td>ترحيل</td><td>—</td><td>كامل</td><td>—</td><td>—</td></tr>
+            <tr><td>الإعدادات، العملة، والألوان</td><td>الافتراضي</td><td>كامل</td><td>قراءة</td><td>قراءة</td><td>قراءة</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-num">04</span><h2>المتطلبات الوظيفية التفصيلية (FR-01 → FR-14)</h2></div>
+        <table>
+          <thead><tr><th>المعرّف</th><th>الوحدة</th><th>المتطلبات الوظيفية المعتمدة</th><th>الأولوية</th></tr></thead>
+          <tbody>
+            <tr><td>FR-01</td><td>لوحة القيادة التنفيذية</td><td>4 مؤشرات أداء، تدفق الإيرادات والمصروفات 6 أشهر، حلقة الحضور بالمراحل، وجدول اعتمادات فوري.</td><td>أساسي</td></tr>
+            <tr><td>FR-02</td><td>القبول والتسجيل</td><td>مراحل القبول حتى التحويل المباشر إلى ملف طالب وفاتورة تسجيل تلقائية.</td><td>أساسي</td></tr>
+            <tr><td>FR-03</td><td>ملفات الطلاب والأسرة</td><td>ربط الأخوة (Household) لخصم الأخوة، قيود الاستلام عند البوابة، والتاريخ الأكاديمي والمالي.</td><td>أساسي</td></tr>
+            <tr><td>FR-04</td><td>الحضور الثلاثي والبوابة</td><td>رصد حضور الطلاب في 30 ثانية، فصل دوام الموظفين والحافلات، الأعذار الطبية، وأذونات الخروج.</td><td>أساسي</td></tr>
+            <tr><td>FR-05</td><td>الجداول والبدلاء</td><td>كشف التعارض وإسناد حصص الانتظار لمعلم بديل بصلاحية مؤقتة تنتهي بانتهاء الحصة.</td><td>أساسي</td></tr>
+            <tr><td>FR-06</td><td>الدرجات والكنترول</td><td>أوزان تقييم للمناهج الوطنية والدولية ودورة اعتماد تمنع النشر عند نقص الدرجات.</td><td>أساسي</td></tr>
+            <tr><td>FR-07</td><td>الواجبات وLMS Lite</td><td>رفع الواجبات والمرفقات ومتابعة التسليمات وروابط الحصص الأونلاين.</td><td>مهم</td></tr>
+            <tr><td>FR-08</td><td>السلوك والعيادة والروضة</td><td>توثيق السلوك باعتماد مسبق، سجل صحي وتنبيهات الحساسية، والتقرير اليومي للحضانات.</td><td>مهم</td></tr>
+            <tr><td>FR-09</td><td>الرسوم والأقساط</td><td>هياكل رسوم وخطط أقساط، خصم أخوة تلقائي، محفظة طالب، وبوابات الدفع المحلية.</td><td>أساسي</td></tr>
+            <tr><td>FR-10</td><td>الشيكات والفوترة الإلكترونية</td><td>متابعة الشيكات (في الحافظة، محصّل، مرتد) بقيود آلية، ومواءمة الفوترة الإلكترونية حسب الدولة.</td><td>أساسي</td></tr>
+            <tr><td>FR-11</td><td>الأستاذ العام والربحية</td><td>قيود مزدوجة تلقائية، اعتماد المصروفات، ومراكز تكلفة لحساب صافي ربحية كل فرع.</td><td>أساسي</td></tr>
+            <tr><td>FR-12</td><td>الموارد البشرية والرواتب</td><td>الراتب الأساسي + أجر الحصص الإضافية + الترحيل الآلي ومنع الازدواجية في الصرف.</td><td>أساسي</td></tr>
+            <tr><td>FR-13</td><td>المخازن والصيانة</td><td>جرد الكتب والزي وقطع الغيار، صرف مربوط بالفاتورة، وأوامر الصيانة على مراكز التكلفة.</td><td>أساسي</td></tr>
+            <tr><td>FR-14</td><td>النقل، AI، والهوية</td><td>تكاليف الحافلات، التعاميم وواتساب، الإنذار المبكر، المساعد الذكي المحوكم، وتخصيص العملة والمظهر.</td><td>أساسي</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-num">05</span><h2>القواعد المحاسبية والتشغيلية الأساسية</h2></div>
+        <div class="grid-2">
+          <div class="box">
+            <h3>1. القيود المزدوجة الآلية ومنع التعديل</h3>
+            <ul>
+              <li>كل فاتورة أو شيك أو مصروف أو مسير رواتب يولّد قيدًا متوازنًا في الأستاذ العام.</li>
+              <li>لا تُعدّل القيود المرحّلة بالحذف، بل تُعالج بقيد عكسي موثق.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>2. ضبط المخزون وتكاليف الصيانة</h3>
+            <ul>
+              <li>منع الصرف السالب عند تجاوز رصيد المستودع المتاح.</li>
+              <li>ترحيل تكلفة قطع الغيار وأجور الفنيين مباشرةً إلى مركز تكلفة الأصل أو الحافلة.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>3. حوكمة الدرجات وبوابة الأسرة</h3>
+            <ul>
+              <li>لا يرى ولي الأمر أي تقييم قبل اكتمال الرصد واعتماد الكنترول.</li>
+              <li>7 مفاتيح تحكم لمدير المدرسة لإدارة ما يظهر في بوابة الأسرة.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>4. المساعد الذكي بصلاحيات المستخدم</h3>
+            <ul>
+              <li>لا يقرأ المساعد بيانات محجوبة عن دور الموظف الحالي.</li>
+              <li>أي إرسال رسالة أو تعديل يتطلب موافقة بشرية من طابور الاعتماد.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-num">06</span><h2>تدفقات العمل الرئيسية (End-to-End)</h2></div>
+        <div class="grid-3">
+          <div class="box">
+            <h3>دورة القبول والتحصيل</h3>
+            <ul>
+              <li>تقديم ← مقابلة ← قبول نهائي.</li>
+              <li>إنشاء ملف الطالب والفاتورة تلقائيًا.</li>
+              <li>سداد إلكتروني أو شيك بنكي.</li>
+              <li>ترحيل فوري للأستاذ العام.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>دورة اليوم الدراسي</h3>
+            <ul>
+              <li>رصد حضور المعلم في 30 ثانية.</li>
+              <li>رفع عذر طبي من بوابة الأسرة.</li>
+              <li>مراجعة شؤون الطلبة وتحديث الحالة.</li>
+              <li>رفع الدرجات واعتماد الكنترول.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>دورة المخزن والصيانة والرواتب</h3>
+            <ul>
+              <li>صرف كتب/زي ← خصم مخزون وفاتورة.</li>
+              <li>أمر صيانة ← اعتماد وترحيل تكلفة.</li>
+              <li>مسير الرواتب + الحصص الإضافية.</li>
+              <li>تحديث صافي ربحية كل فرع.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-num">07</span><h2>البنية التقنية ونموذج البيانات</h2></div>
+        <div class="grid-3">
+          <div class="box">
+            <h3>الواجهة الأمامية (Frontend)</h3>
+            <ul>
+              <li>Next.js 16 (App Router) + React 19</li>
+              <li>TypeScript 5 + Vanilla CSS Variables</li>
+              <li>تصميم RTL متجاوب بالكامل + Lucide Icons</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>الخادم والمنطق (Backend API)</h3>
+            <ul>
+              <li>Modular Monolith + Outbox Events</li>
+              <li>REST API موثق بـ OpenAPI</li>
+              <li>فصل تام للصلاحيات وAudit Log</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>قاعدة البيانات والعزل</h3>
+            <ul>
+              <li>PostgreSQL بمعاملات ذرية ACID</li>
+              <li>عزل Multi-Tenant عبر tenant_id + RLS</li>
+              <li>دعم 22+ كيانًا مترابطًا وSoft Delete</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-num">08</span><h2>الأمان والمتطلبات غير الوظيفية (NFRs)</h2></div>
+        <table>
+          <thead><tr><th>المحور</th><th>المعيار المطبق داخل المنظومة</th></tr></thead>
+          <tbody>
+            <tr><td><strong>عزل المنشآت</strong></td><td>فصل كامل عبر tenant_id على مستوى التطبيق وقاعدة البيانات دون أي تداخل بين المدارس.</td></tr>
+            <tr><td><strong>المصادقة والتشفير</strong></td><td>OAuth2 / OIDC + تحقق ثنائي للمالية والإدارة، تشفير TLS 1.2+ وAES-256 للبيانات الحساسة.</td></tr>
+            <tr><td><strong>التوافر والاستعادة</strong></td><td>نسخ احتياطي يومي كامل وتزايدي مع استعادة نقطة زمنية (RPO &lt; 15 دقيقة، RTO &lt; 4 ساعات).</td></tr>
+            <tr><td><strong>المرونة والطباعة</strong></td><td>واجهات عربية RTL وإنجليزية كاملة، وأرقام واضحة مع دعم الطباعة وتصدير التقارير.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-num">09</span><h2>خطة التفعيل ومعايير القبول (UAT)</h2></div>
+        <table>
+          <thead><tr><th>البند</th><th>معيار القبول والتحقق العملي</th><th>المسؤول</th></tr></thead>
+          <tbody>
+            <tr><td>UAT-01</td><td>تحويل طلب قبول لطالب وفاتورة تلقائيًا وتطبيق خصم الأخوة عبر ملف الأسرة.</td><td>شؤون الطلبة</td></tr>
+            <tr><td>UAT-02</td><td>رصد حضور بوابة المعلم، قبول عذر طبي، ومنع إذن خروج مخالف لقيد الاستلام.</td><td>المعلم / شؤون الطلبة</td></tr>
+            <tr><td>UAT-03</td><td>تحصيل وارتداد شيك واعتماد أمر صيانة والتحقق من قيود الأستاذ العام وربحية الفرع.</td><td>المدير المالي</td></tr>
+            <tr><td>UAT-04</td><td>صرف مخزن مع منع السالب، وتنفيذ مسير رواتب بأجر الحصص دون ازدواجية.</td><td>المخزن / الموارد البشرية</td></tr>
+            <tr><td>UAT-05</td><td>تخصيص العملة، الخط، مقاس الخط، واللون من الإعدادات واعتماد مقترح من المساعد الذكي.</td><td>مدير المدرسة / السوبر أدمن</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <div class="print-bar">
+    <button type="button" class="print-btn" onclick="window.print()">طباعة / حفظ كملف PDF</button>
+  </div>
+</body>
+</html>
